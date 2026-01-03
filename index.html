@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Famille – Messages & Visio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body { font-family: Arial, sans-serif; background:#f4f6f8; padding:20px; }
+    h1 { text-align:center; }
+    .box { background:#fff; padding:15px; border-radius:12px; margin-bottom:15px; }
+    textarea, button { width:100%; padding:12px; margin-top:10px; font-size:18px; }
+    button { border:none; border-radius:10px; color:white; }
+    .ios { background:#007aff; }
+    .whatsapp { background:#25D366; }
+    .video { background:#9c27b0; }
+  </style>
+</head>
+<body>
+
+<h1>👨‍👩‍👧‍👦 Famille – Messages & Visio</h1>
+
+<div class="box">
+  <strong>Message</strong>
+  <textarea id="msg" rows="4" placeholder="Écris ton message ici..."></textarea>
+</div>
+
+<div class="box">
+  <strong>Maman</strong>
+  <button class="ios" onclick="sendIOS('0616964114')">📩 iPhone (iMessage)</button>
+  <button class="whatsapp" onclick="sendWhatsApp('33616964114')">💬 WhatsApp</button>
+</div>
+
+<div class="box">
+  <strong>Noam</strong>
+  <button class="ios" onclick="sendIOS('0780646097')">📩 iPhone (iMessage)</button>
+  <button class="whatsapp" onclick="sendWhatsApp('33780646097')">💬 WhatsApp</button>
+</div>
+
+<div class="box">
+  <strong>Grand-mère</strong>
+  <button class="ios" onclick="sendIOS('0660565692')">📩 iPhone (iMessage)</button>
+  <button class="whatsapp" onclick="sendWhatsApp('33660565692')">💬 WhatsApp</button>
+</div>
+
+<div class="box">
+  <strong>Visio famille</strong>
+  <button class="video" onclick="openVisio()">🎥 Lancer la visio</button>
+</div>
+
+<script>
+  function getMessage() {
+    const text = document.getElementById('msg').value.trim();
+    if (!text) {
+      alert('Écris un message');
+      return null;
+    }
+    return encodeURIComponent(text);
+  }
+
+  function sendIOS(number) {
+    const body = getMessage();
+    if (!body) return;
+    window.location.href = `sms:${number}&iMessage&body=${body}`;
+  }
+
+  function sendWhatsApp(number) {
+    const body = getMessage();
+    if (!body) return;
+    window.location.href = `https://wa.me/${number}?text=${body}`;
+  }
+
+  function openVisio() {
+    window.open('https://meet.jit.si/FamilleChezNous', '_blank');
+  }
+</script>
+
+</body>
+</html>
